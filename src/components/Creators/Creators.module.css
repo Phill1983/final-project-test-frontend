@@ -1,0 +1,156 @@
+.section {
+  padding: 36px 0 72px;
+}
+
+.titleline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media screen and (min-width: 768px) {
+  .titleline {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.title {
+  color: var(--black);
+  font-size: 32px;
+  line-height: 40px;
+  font-family: var(--font-family);
+  font-weight: 700;
+  word-wrap: break-word;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--green-darker);
+  font-size: 16px;
+  font-family: var(--font-family);
+  font-weight: 700;
+  word-wrap: break-word;
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration: none;
+  color: var(--green);
+  outline: none;
+}
+
+.link:active {
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.icon {
+  stroke: currentColor;
+  fill: none;
+  width: 25px;
+  height: 25px;
+  transform: rotate(315deg);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.link:hover .icon,
+.link:focus-visible .icon {
+  transform: translateX(3px);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0;
+  margin: 0 auto;
+  list-style: none;
+  max-width: 1280px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  width: auto;
+  flex: 0 0 auto;
+  min-height: 240px;
+  padding: 12px;
+}
+
+.img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  overflow: hidden;
+}
+
+.name {
+  color: var(--black);
+  font-size: 24px;
+  line-height: 28px;
+  font-family: var(--font-family);
+  font-weight: 700;
+  word-wrap: break-word;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  text-align: center;
+}
+
+/* MOBILE: до 392px — 1 колонка */
+@media screen and (max-width: 392px) {
+  .list {
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 240px;
+  }
+
+  .img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .name {
+    font-size: 20px;
+    line-height: 24px;
+  }
+}
+
+/* МОБІЛЬНИЙ: від 393px — 2 колонки */
+@media screen and (min-width: 393px) and (max-width: 767px) {
+  .card {
+    width: calc(50% - 10px);
+  }
+
+  .img {
+    width: 148px;
+    height: 148px;
+  }
+}
+
+/* ПЛАНШЕТ: від 768px — 3 колонки */
+@media screen and (min-width: 768px) and (max-width: 1439px) {
+  .card {
+    width: calc(33.333% - 13.33px);
+  }
+}
